@@ -1,0 +1,9 @@
+init memory 512
+set allocator worst_fit
+malloc 100
+malloc 100
+malloc 100
+free 1
+free 3
+dump memory
+stats

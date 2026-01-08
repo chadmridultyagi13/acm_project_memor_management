@@ -1,0 +1,8 @@
+init memory 1024
+set allocator first_fit
+malloc 100
+malloc 200
+malloc 150
+free 2
+dump memory
+stats

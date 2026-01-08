@@ -1,0 +1,7 @@
+init_mlc 64 16 2 128 16 4
+access 0
+access 16
+access 0
+access 32
+access 16
+cache_stats

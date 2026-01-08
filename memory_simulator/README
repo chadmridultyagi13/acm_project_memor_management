@@ -1,0 +1,114 @@
+🧠 Memory Management Simulator
+Overview
+
+This repository contains a Memory Management Simulator that models key OS memory-management concepts, including dynamic memory allocation, fragmentation handling, and multilevel CPU cache simulation.
+
+👉 The implementation covers all mandatory features up to Feature 6.
+👉 Virtual Memory is intentionally not implemented, as it was clarified to be optional by the project coordinators on Discord.
+
+Implemented Features (Quick Summary)
+Dynamic Memory Allocation
+
+First Fit
+
+Best Fit
+
+Worst Fit
+
+Automatic block splitting and coalescing
+
+Fragmentation statistics and memory utilization
+
+Buddy Allocator (Optional Extension)
+
+Power-of-two memory model
+
+Recursive splitting and buddy merging using XOR
+
+Implemented as a separate allocator
+
+Multilevel Cache Simulation (Mandatory)
+
+L1 and L2 caches
+
+Configurable cache size, block size, and associativity
+
+Set-associative cache with FIFO replacement
+
+Correct tag / index based lookup
+
+Cache hit/miss statistics and miss penalty propagation
+
+How to Build
+make
+
+
+To clean:
+
+make clean
+
+How to Run
+./memsim
+
+
+The simulator accepts commands via standard input (CLI-based interface).
+
+Tests & Test Artifacts
+Input Workloads
+
+All test inputs are provided in the tests/ directory:
+
+Allocation tests
+
+Fragmentation tests
+
+Buddy allocator tests
+
+Cache access and cache dump tests
+
+Automated Test Script
+
+A test script is provided to run all tests sequentially.
+
+chmod +x tests/run_tests.sh
+./tests/run_tests.sh
+
+
+The script executes the simulator on all sample inputs and prints outputs to the terminal.
+Screenshots / logs of these executions are used as test artifacts, as permitted.
+
+Demo Video
+
+The demo video:
+
+Runs all provided test inputs
+
+Demonstrates allocation, deallocation, fragmentation, buddy allocator, and cache behavior
+
+Shows cache hits/misses and internal cache state
+
+No code walkthrough is included, as per instructions.
+
+Project Structure
+memory_simulator/
+├── src/
+│   ├── memory.cpp
+│   ├── buddy/
+│   ├── cache/
+│   └── main.cpp
+├── tests/
+│   ├── run_tests.sh
+│   └── *.txt
+├── output_of_each_test/
+├── Makefile
+└── README.md
+
+Notes
+
+Cache timing is symbolic (no real latency simulation)
+
+No cache write policies are implemented
+
+No virtual memory or paging
+
+Focus is on correctness, modularity, and clarity
